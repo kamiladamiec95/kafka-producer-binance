@@ -6,6 +6,18 @@ conf = {
     "auto.offset.reset": "beginning"
 }
 
+def consume_messages(consumer):
+    try:
+        msg = consumer.poll()
+        if msg.error():
+            print(f"Error: {msg.error()}")
+        else:
+            return msg.value().decode("UTF-8")
+    except Exception as e:
+        print(f"Unexpected error: {e}")
+
+
+
 topic = "binance_data2"
 
 consumer = Consumer(conf)
@@ -13,5 +25,5 @@ consumer = Consumer(conf)
 consumer.subscribe([topic])
 
 while True:
-    msg = consumer.poll() 
-    print(msg.value())
+    print(consume_messages(consumer))
+    
